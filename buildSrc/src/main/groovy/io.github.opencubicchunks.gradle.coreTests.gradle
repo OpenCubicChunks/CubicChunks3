@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+evaluationDependsOn(":CubicChunksCore")
+
+def coreSourceSets = project(":CubicChunksCore").sourceSets
+def coreAndTests = tasks.register('coreAndTests', Jar) {
+    from(coreSourceSets.main.output, coreSourceSets.test.output)
+
+    destinationDirectory = layout.buildDirectory.dir("coreWithTests")
+    archiveFileName = "CubicChunksCore-andTests.jar" // Named `CubicChunksCore` so that javaheaders catches it and transforms the entire source+tests jar.
+
+    manifest {
+        attributes("FMLModType": "GAMELIBRARY")
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE // package info in shared packages...
+}
+
+configurations.testRuntimeClasspath {
+    exclude(module: "CubicChunksCore")
+}
+
+dependencies {
+    testRuntimeOnly(files(coreAndTests))
+}
+
+tasks.named("test", Test) {
+    // tell junit about the extra tests we have on the classpath
+    testClassesDirs += coreSourceSets.test.output.classesDirs
+}
