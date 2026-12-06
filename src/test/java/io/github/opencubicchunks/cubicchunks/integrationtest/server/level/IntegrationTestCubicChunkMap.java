@@ -104,7 +104,7 @@ public class IntegrationTestCubicChunkMap extends BaseTest {
     @ExtendWith(EphemeralTestServerProvider.class)
     @Test
     public void singleFullChunkVanilla(MinecraftServer server) throws Exception {
-        try (var serverChunkCacheRef = createServerChunkCache(false, server.registryAccess())) {
+        try (var serverChunkCacheRef = createServerChunkCache(true, server.registryAccess())) {
             var serverChunkCache = serverChunkCacheRef.value();
             var chunkMap = serverChunkCache.chunkMap;
 
