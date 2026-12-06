@@ -2,6 +2,7 @@ group 'io.github.opencubicchunks.gradle'
 version '1.0-SNAPSHOT'
 
 apply plugin: 'java'
+apply plugin: 'groovy-gradle-plugin'
 
 repositories {
     mavenCentral()
