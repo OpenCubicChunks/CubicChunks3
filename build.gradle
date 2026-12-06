@@ -111,47 +111,6 @@ mixinGen {
         it.conformVisibility = true
         it.injectorsDefaultRequire = 1
     }
-/*
-    config("levelgen") {
-        required = true
-        conformVisibility = true
-        injectorsDefaultRequire = 1
-    }
-
-    config("access") {
-        required = true
-        conformVisibility = true
-    }
-
-    config("asm") {
-        required = true
-        configurationPlugin = "io.github.opencubicchunks.cubicchunks.mixin.ASMConfigPlugin"
-    }
-
-    config("asmfixes") {
-        required = true
-        injectorsDefaultRequire = 1
-    }
-
-    config("optifine") {
-        required = true
-        configurationPlugin = "io.github.opencubicchunks.cubicchunks.mixin.OptiFineMixinConfig"
-        injectorsDefaultRequire = 1
-    }
-
-    config("debug") {
-        required = false
-        conformVisibility = true
-        injectorsDefaultRequire = 0
-        configurationPlugin = "io.github.opencubicchunks.cubicchunks.mixin.DebugMixinConfig"
-    }
-
-    config("test") {
-        required = true
-        conformVisibility = true
-        injectorsDefaultRequire = 1
-        configurationPlugin = "io.github.opencubicchunks.cubicchunks.mixin.TestMixinConfig"
-    }*/
 }
 
 base {
